@@ -465,7 +465,7 @@ export class UsageReporter {
             );
       if (answer.failure === "refused")
         console.warn(
-          `[usage report] ${hostOf(url)} refused a ${signal} batch (${grpc ? "gRPC" : "HTTP"} ${answer.status}); dropped`,
+          `[usage report] ${hostOf(url)} refused a ${signal} batch (${grpc ? "gRPC" : `HTTP ${answer.status}`}); dropped`,
         );
       else if (answer.failure)
         console.warn(

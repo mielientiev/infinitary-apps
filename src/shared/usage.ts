@@ -205,8 +205,8 @@ export type UsageReportingRefusalReason = z.infer<typeof usageReportingRefusalRe
  * Where usage is also reported, when a company's Claude Code setup names a
  * collector: its host, or null (docs/usage-report.md, "Destinations"); and
  * the host of the person's own reporting connection.
- * `claudeOnly` when only Claude's own records go there, as for a setup the
- * report cannot send every other model's work to.
+ * `claudeOnly` is no longer set, since the report sends every model's work
+ * to a setup over gRPC too; it stays in the shape for a build that still sets it.
  * `refusal` names the collector of the person's own setup whose failures have
  * gone on for a minute or more, with no batch taken between its first and
  * latest, and why.

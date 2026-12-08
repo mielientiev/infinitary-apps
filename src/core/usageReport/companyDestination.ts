@@ -74,7 +74,7 @@ export function companyDestination(deps: CompanyDestinationDeps): {
   reporting(): Promise<UsageReporting>;
 } {
   let held: readonly UsageReportDestination[] = [];
-  /** The setup read last, where Claude's own records go even when the report cannot send there. */
+  /** The setup read last, whose host Claude's own records go to. */
   let setupHost: string | null = null;
   /** The person's own setup read last, whose collector the receiver passes Claude's records on to. */
   let ownSetup: ClaudeCompanyReporting | undefined;

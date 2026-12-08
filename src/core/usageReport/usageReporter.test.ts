@@ -876,7 +876,23 @@ describe("the company's Claude Code setup as a destination", () => {
       usage.recordUsage(CODEX_CALL);
       await usage.usageReporter.flush();
       expect(received).toHaveLength(4);
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining("refused a metrics batch (gRPC"));
+      expect(warn).toHaveBeenCalledWith(
+        `[usage report] ${new URL(url).host} refused a metrics batch (gRPC); dropped`,
+      );
+    });
+
+    it("drops a batch for an unreachable collector without failing the recording", async () => {
+      const { url } = await grpcCollector();
+      const source = destinationFor(grpcSetup(url));
+      await source.refresh();
+      await new Promise<void>((resolve) => (grpcServer as Http2Server).close(() => resolve()));
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const { usage } = home(source.destinations);
+      expect(() => usage.recordUsage(CODEX_CALL)).not.toThrow();
+      await usage.usageReporter.flush();
+      expect(warn).toHaveBeenCalledWith(
+        `[usage report] ${new URL(url).host} unreachable for a metrics batch (unreachable); dropped`,
+      );
     });
 
     it("sends over HTTP the signals the setup keeps on HTTP", async () => {
