@@ -4,8 +4,15 @@ import { resolve as resolvePath } from "node:path";
 import type { FmEvent } from "@shared/events";
 import { isProgressTool } from "@shared/events";
 import type { UsageWorkKind } from "@shared/usage";
-import { type CertificateFiles, collectorAgent, postOtlpHttp } from "../claude/claudeReporting";
+import {
+  type CertificateFiles,
+  collectorAgent,
+  postGrpc,
+  postOtlpHttp,
+  secureContextFor,
+} from "../claude/claudeReporting";
 import type { UsageRow } from "../storage/usageStore";
+import { encodeOtlpRequest } from "./otlpProtobuf";
 import type { TurnWords } from "./sessionWords";
 import {
   callSpan,
@@ -34,12 +41,20 @@ export type UsageReportDestination = {
   /** Stable while the destination is unchanged; names it in log lines with its host. */
   id: string;
   format: UsageReportFormat;
-  /** Full OTLP/HTTP URL per signal; a signal without one is not sent there. */
+  /**
+   * Per signal, the full OTLP/HTTP URL, or over gRPC the collector's origin;
+   * a signal without one is not sent there.
+   */
   endpoints: Partial<Record<OtlpSignal, string>>;
+  /** The protocol each signal is sent in; a signal not named goes as OTLP/HTTP JSON. */
+  protocols?: Partial<Record<OtlpSignal, "grpc">>;
+  /** How long one send may take; the reporter's own limit when absent. */
+  timeoutMs?: number;
   /**
    * The certificate files a secure signal is sent with, as Claude's client
    * sends its own reports; a secure signal the reporter posts itself without
-   * them is checked against the computer's trusted list. A destination with
+   * them is checked against the computer's trusted list; over gRPC the files
+   * make the secure context of each batch's connection. A destination with
    * its own `post` sends its own way and reads none of this.
    */
   certificates?: Partial<Record<OtlpSignal, CertificateFiles>>;
@@ -434,19 +449,23 @@ export class UsageReporter {
     const url = destination.endpoints[signal];
     if (!url) return;
     try {
+      const grpc =
+        signal !== "traces" && destination.protocols?.[signal] === "grpc" ? signal : undefined;
       const answer = destination.post
         ? refusalOf(await destination.post(signal, body))
-        : await postOtlpHttp(
-            url,
-            this.connection(destination, signal, url),
-            Buffer.from(JSON.stringify(body)),
-            "application/json",
-            await destination.headers(signal),
-            POST_TIMEOUT_MS,
-          );
+        : grpc
+          ? await this.postGrpcBatch(destination, grpc, url, body)
+          : await postOtlpHttp(
+              url,
+              this.connection(destination, signal, url),
+              Buffer.from(JSON.stringify(body)),
+              "application/json",
+              await destination.headers(signal),
+              destination.timeoutMs ?? POST_TIMEOUT_MS,
+            );
       if (answer.failure === "refused")
         console.warn(
-          `[usage report] ${hostOf(url)} refused a ${signal} batch (HTTP ${answer.status}); dropped`,
+          `[usage report] ${hostOf(url)} refused a ${signal} batch (${grpc ? "gRPC" : "HTTP"} ${answer.status}); dropped`,
         );
       else if (answer.failure)
         console.warn(
@@ -458,6 +477,27 @@ export class UsageReporter {
         `[usage report] ${hostOf(url)} unreachable for a ${signal} batch (${reason}); dropped`,
       );
     }
+  }
+
+  /** One gRPC call per batch and signal, on a connection made for it, as the receiver's forward makes its own. */
+  private async postGrpcBatch(
+    destination: UsageReportDestination,
+    signal: Exclude<OtlpSignal, "traces">,
+    url: string,
+    body: unknown,
+  ) {
+    const secureContext = url.startsWith("https:")
+      ? secureContextFor(destination.certificates?.[signal], process.cwd(), (line) =>
+          console.warn(`[usage report] ${hostOf(url)}: ${line}`),
+        )
+      : undefined;
+    return postGrpc(
+      { endpoint: url, timeoutMs: destination.timeoutMs ?? POST_TIMEOUT_MS },
+      secureContext ? { secureContext } : {},
+      signal,
+      encodeOtlpRequest(signal, body),
+      await destination.headers(signal),
+    );
   }
 
   private connection(destination: UsageReportDestination, signal: OtlpSignal, url: string): Agent {

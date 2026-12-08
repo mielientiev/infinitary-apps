@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -74,7 +74,6 @@ Công việc của mọi mô hình khác được gửi dưới cùng các tên 
 Cài đặt → **Sử dụng** nêu nơi dữ liệu được gửi đến.
 Nếu nơi đó liên tục từ chối công việc của Claude, hoặc không thể liên lạc được, dòng đó sẽ cho biết thay vào đó.
 Một thiết lập do quản trị viên của công ty bạn quản lý cho cả máy tính sẽ đến thẳng Claude Code, như trước nay vẫn vậy, và Infinitary cũng gửi công việc của mọi mô hình khác đến đó, theo cùng cách.
-Cả hai kiểu thiết lập chỉ nhận công việc của Claude khi nó gửi mức sử dụng qua gRPC, và khi đó Cài đặt → **Sử dụng** sẽ cho biết như vậy.
 
 ## Báo cáo mức sử dụng của riêng bạn {#your-own-usage-reporting}
 

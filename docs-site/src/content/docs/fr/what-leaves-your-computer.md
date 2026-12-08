@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -74,7 +74,6 @@ Le travail de tout autre modèle part sous les mêmes noms, avec son modèle, so
 Réglages → **Utilisation** indique où il va.
 Si cet endroit continue de refuser le travail de Claude, ou s’il est impossible de le joindre, cette ligne le dit à la place.
 Une configuration que l’administrateur de votre entreprise gère pour tout l’ordinateur atteint Claude Code directement, comme avant, et Infinitary y envoie aussi le travail de tout autre modèle, de la même façon.
-Les deux sortes de configuration ne reçoivent que le travail de Claude si elles envoient leur utilisation par gRPC, et Réglages → **Utilisation** le précise alors.
 
 ## Vos propres rapports d’utilisation {#your-own-usage-reporting}
 

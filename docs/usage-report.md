@@ -26,7 +26,7 @@ It takes the setup's per-signal addresses and certificate files, its headers (th
 An administrator's managed setup comes first (`readManagedReporting`): Claude's own client reports there itself, and every other provider's calls go there too, from the managed tier's reporting keys laid over the launch environment and its own header command; a managed policy helper, whose answer is never known here, leaves it out.
 Otherwise the person's own setup is the destination only where the receiver passes Claude's records on to it.
 The setup is read again at most once a minute, when the reporter asks.
-Settings → Usage names this destination's host as where the crew's usage goes; where the setup leaves it none, as over gRPC, its line names the setup's host for Claude work only, which Claude's own client or the receiver still reports there (`reporting`).
+Settings → Usage names this destination's host as where the crew's usage goes, over HTTP or gRPC alike (`reporting`).
 
 ## The person's reporting connection
 
@@ -101,4 +101,14 @@ Each signal is one OTLP/HTTP JSON request with the destination's headers, over c
 A secure signal the reporter posts itself, to a company setup's collector, goes the way Claude's forward sends to a company collector (`collectorAgent`, `postOtlpHttp`; `docs/usage.md`, "Certificates"): with the certificate files its source names for it, or else checked against the computer's trusted list, so a collector on a company's own certificate authority, or one that takes only client certificates, gets every provider's work as it gets Claude's; a relative file path resolves against the folder the app runs in.
 The kept connections are made again when a certificate file changes, even at the same path, so a certificate renewed in place is sent from the next batch; the old connections close once idle, so a batch in flight on one finishes.
 A refused or unreachable destination drops that batch with one log line naming its host and the HTTP status or failure (`secure-connection` where the connection could not be made secure), never a header value, and the person's connection says so in Settings → Usage too ("The person's reporting connection" above); recording a row never waits on the network.
-A signal a setup sends over gRPC takes no JSON request, so its source offers no address for it; a signal set to `http/protobuf` takes the JSON body at the same address, which the OpenTelemetry Collector accepts.
+A signal set to `http/protobuf` takes the JSON body at the same address, which the OpenTelemetry Collector accepts.
+
+### gRPC
+
+A company setup whose signal is OTLP over gRPC keeps that signal, with its protocol (`UsageReportDestination.protocols`) and the collector's origin as its address.
+The reporter writes the same Claude Code body as an `ExportMetricsServiceRequest` or `ExportLogsServiceRequest` message (`otlpProtobuf.ts`, a hand-written writer of only the fields that body holds), and sends it as one unary call per batch and signal with the setup's headers, its headers command, its time limit (`timeoutMs`) and its certificate files, through `postGrpc` and `secureContextFor` of `claudeReporting.ts`, the same send the receiver's forward uses for Claude's own batches.
+A signal the setup keeps on HTTP goes as JSON as before.
+Claude's own client's rows stay out of this destination as over HTTP, since Claude's client reports them itself.
+A collector's gRPC status other than OK drops the batch with one log line naming its host; a connection that cannot be made drops it likewise.
+Nothing is sent for traces, gzip is not used, and Settings → Intelligence's connection stays on HTTP.
+`otlpProtobuf.test.ts` reads the writer's bytes back with an independent reader (`tests/helpers/otlpProtobufReader.ts`) for the bodies a custom connection's call makes and for generated bodies.

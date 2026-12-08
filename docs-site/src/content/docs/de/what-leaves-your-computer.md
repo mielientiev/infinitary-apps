@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -74,7 +74,6 @@ Die Arbeit jedes anderen Modells geht unter denselben Namen, mit Modell, Anbiete
 Einstellungen → **Nutzung** nennt, wohin sie geht.
 Weist diese Stelle Claudes Arbeit immer wieder ab oder ist sie nicht erreichbar, sagt diese Zeile das stattdessen.
 Eine Einrichtung, die der Administrator deiner Firma für den ganzen Computer verwaltet, erreicht Claude Code direkt, wie bisher, und Infinitary schickt die Arbeit jedes anderen Modells ebenfalls dorthin, auf dieselbe Weise.
-Beide Arten von Einrichtung bekommen nur Claudes Arbeit, wenn sie ihre Nutzung über gRPC schicken, und Einstellungen → **Nutzung** sagt das dann.
 
 ## Deine eigenen Nutzungsberichte {#your-own-usage-reporting}
 

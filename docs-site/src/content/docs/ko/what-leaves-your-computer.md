@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -75,7 +75,6 @@ Claude의 작업은 Claude Code가 직접 그곳에 보낼 기록 그대로 가�
 설정 → **사용량**에서 어디로 가는지 알려 줘요.
 그곳에서 Claude의 작업을 계속 거부하거나 그곳에 닿지 않으면, 그 줄이 대신 그 사실을 알려 줘요.
 회사 관리자가 컴퓨터 전체에 관리하는 설정은 지금처럼 Claude Code에 바로 닿고, Infinitary는 다른 모델의 작업도 같은 방식으로 그곳에 보내요.
-어느 쪽 설정이든 사용량을 gRPC로 보내면 Claude의 작업만 가고, 그때는 설정 → **사용량**에서도 그렇게 알려 줘요.
 
 ## 직접 설정하는 사용량 보고 {#your-own-usage-reporting}
 

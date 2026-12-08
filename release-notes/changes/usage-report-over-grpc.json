@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "usage-report-over-grpc",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Your company's usage report now reaches collectors that take gRPC",
+      "body": "If your Claude Code settings send usage reporting over gRPC, Infinitary now sends every other model's work there too, such as a custom connection's calls, with the same headers, certificates and time limit. Before, it left a gRPC setup alone. Settings → Usage names the collector the same way as for any other setup.",
+      "noPicture": "The one line in Settings → Usage reads as before; the change is what the app sends to the collector.",
+      "docsSite": ["what-leaves-your-computer"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -380,7 +380,7 @@ const GRPC_RETRYABLE = new Set([1, 4, 8, 10, 11, 14, 15]);
  * fit, is left out with a log line, as the client leaves it out with a
  * warning. Relative paths resolve against `cwd`.
  */
-function secureContextFor(
+export function secureContextFor(
   files: CertificateFiles | undefined,
   cwd: string,
   note: (line: string) => void,
@@ -532,9 +532,9 @@ export function postOtlpHttp(
   });
 }
 
-function postGrpc(
-  to: CompanyDestination,
-  leg: Leg,
+export function postGrpc(
+  to: Pick<CompanyDestination, "endpoint" | "timeoutMs">,
+  leg: Pick<Leg, "secureContext">,
   signal: ReportingSignal,
   body: Buffer,
   headers: Record<string, string>,

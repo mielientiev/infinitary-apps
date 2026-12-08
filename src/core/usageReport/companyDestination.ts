@@ -59,9 +59,9 @@ export type CompanyDestinationDeps = {
  * and every other provider's calls go there too. Otherwise the person's own
  * setup, unless the receiver steps aside (`receiverStepsAside`), the rule
  * Settings → Usage names its host by.
- * A signal the setup sends over gRPC takes no JSON request, so it is left
- * out; Claude's own records still reach it through the receiver or Claude's
- * own client. A signal's certificate files go with its requests.
+ * A signal the setup sends over gRPC goes the same way, as a protobuf
+ * export call to the collector's origin. A signal's certificate files and
+ * the setup's time limit go with its requests.
  * The line warns while the person's own setup keeps refusing the receiver's
  * forward (`lastingRefusal`); a managed collector's answers reach only
  * Claude's client, so it carries no refusal.
@@ -114,19 +114,13 @@ export function companyDestination(deps: CompanyDestinationDeps): {
     }),
     /**
      * Settings → Usage's line: where the report sends every other model's
-     * work, or else where only Claude's own records go: a managed setup's
-     * client, or the receiver for the person's own, reports Claude's work to
-     * a setup the report cannot send to over gRPC.
+     * work, over HTTP or gRPC alike.
      */
     async reporting() {
       await refresh();
       const refusal = ownSetup ? lastingRefusal(ownSetup) : undefined;
       const endpoint = held[0]?.endpoints.logs ?? held[0]?.endpoints.metrics;
-      const line: UsageReporting = endpoint
-        ? { host: new URL(endpoint).host }
-        : setupHost
-          ? { host: setupHost, claudeOnly: true }
-          : { host: null };
+      const line: UsageReporting = { host: endpoint ? new URL(endpoint).host : null };
       return refusal ? { ...line, refusal } : line;
     },
   };
@@ -138,11 +132,15 @@ function toDestination(
   email: string | undefined,
 ): UsageReportDestination[] {
   const endpoints: UsageReportDestination["endpoints"] = {};
+  const protocols: NonNullable<UsageReportDestination["protocols"]> = {};
   const certificates: NonNullable<UsageReportDestination["certificates"]> = {};
+  const timeouts: number[] = [];
   for (const signal of ["logs", "metrics"] as const) {
     const found = setup.signals[signal];
-    if (!found || found.protocol === "grpc") continue;
+    if (!found) continue;
     endpoints[signal] = found.endpoint;
+    if (found.protocol === "grpc") protocols[signal] = "grpc";
+    timeouts.push(found.timeoutMs);
     if (found.tls) certificates[signal] = found.tls;
   }
   if (!endpoints.logs && !endpoints.metrics) return [];
@@ -152,6 +150,8 @@ function toDestination(
       id: "company-claude-code",
       format: "claude-code",
       endpoints,
+      ...(Object.keys(protocols).length > 0 ? { protocols } : {}),
+      timeoutMs: Math.max(...timeouts),
       ...(Object.keys(certificates).length > 0 ? { certificates } : {}),
       headers: (signal) =>
         signal === "traces" ? Promise.resolve({}) : companyHeaders(setup, signal, env()),

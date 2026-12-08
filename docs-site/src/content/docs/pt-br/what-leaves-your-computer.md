@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -74,7 +74,6 @@ O trabalho de qualquer outro modelo vai com os mesmos nomes, com o modelo, o pro
 Ajustes → **Uso** diz para onde ele vai.
 Se esse lugar continuar recusando o trabalho do Claude, ou não puder ser alcançado, essa linha diz isso no lugar.
 Uma configuração que o administrador da sua empresa gerencia para o computador inteiro chega ao Claude Code diretamente, como sempre, e o Infinitary também envia para lá o trabalho de qualquer outro modelo, do mesmo jeito.
-Qualquer um dos dois tipos de configuração recebe só o trabalho do Claude se enviar seu uso por gRPC, e Ajustes → **Uso** então diz isso.
 
 ## Seus próprios relatórios de uso {#your-own-usage-reporting}
 

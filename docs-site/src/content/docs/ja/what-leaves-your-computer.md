@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -75,7 +75,6 @@ Claude の作業は、Claude Code 自身がそこに送るのと同じ記録と�
 設定 → **使用量** に送信先が表示されます。
 その送信先が Claude の作業を拒否し続けたり、到達できなかったりすると、その行が代わりにそのことを伝えます。
 会社の管理者がコンピューター全体に対して管理している設定は、これまでどおり Claude Code に直接届き、Infinitary はほかのモデルの作業も同じようにそこへ送ります。
-どちらの設定も、使用量を gRPC で送る場合は Claude の作業だけが届き、そのときは 設定 → **使用量** にもそう表示されます。
 
 ## 自分で設定する使用量レポート {#your-own-usage-reporting}
 

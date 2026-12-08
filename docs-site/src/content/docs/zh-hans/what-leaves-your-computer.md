@@ -11,7 +11,7 @@ source:
   "#integrations-you-connect":
     "dd7b886dec3befd4"
   "#your-companys-usage-reporting":
-    "7e3bbdd67c387beb"
+    "4a1ed967447115ee"
   "#your-own-usage-reporting":
     "713d7c8295a794cf"
   "#update-checks":
@@ -74,7 +74,6 @@ Claude 的工作以 Claude Code 自己会发送到那里的记录发送。
 设置 → “**用量**”会说明它发往何处。
 如果那个地方一直拒收 Claude 的工作，或无法访问，这一行会改为说明这一点。
 由你公司的管理员为整台电脑管理的设置，会像以前一样直接作用于 Claude Code，Infinitary 也会以同样的方式把其他模型的工作发送到那里。
-无论哪种设置，只要通过 gRPC 发送用量，就只会收到 Claude 的工作，这时设置 → “**用量**”也会这样说明。
 
 ## 你自己的用量报告 {#your-own-usage-reporting}
 
