@@ -49,6 +49,7 @@ import {
   assertCustomHeaders,
   assertLiteralBearerKey,
   CustomApiError,
+  CustomApiNeedsApprovalError,
   customApiAnswerKind,
   customApiExceptionAllows,
   customApiHostname,
@@ -996,7 +997,7 @@ export class CustomApiAccountOwner {
     if (signal?.aborted) throw new CustomApiError("cancelled");
     // A parked request counts as in flight, and a replacement waits for none,
     // so parking one on a hold would block the approval that ends the hold.
-    if (held(live)) throw new CustomApiError("needs-approval");
+    if (held(live)) throw new CustomApiNeedsApprovalError();
     if (live.enabled) return;
     await new Promise<void>((resolve, reject) => {
       const wake = () => {
@@ -1009,7 +1010,7 @@ export class CustomApiAccountOwner {
       live.waiters.add(wake);
       signal?.addEventListener("abort", wake, { once: true });
     });
-    if (held(live)) throw new CustomApiError("needs-approval");
+    if (held(live)) throw new CustomApiNeedsApprovalError();
     if (!live.enabled) throw new CustomApiError("closed");
   }
 

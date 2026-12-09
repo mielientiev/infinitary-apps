@@ -8,10 +8,8 @@ import { neverReachable } from "../browser/addresses";
 
 export type CustomNetworkMode = "public" | "private" | "local";
 export type CustomApiFailure = CustomApiFailureCategory;
-/** A failure only a turn can end with; it never reaches a published shape. */
-export type CustomApiRefusal = CustomApiFailure | "needs-approval";
 
-const messages: Record<CustomApiRefusal, string> = {
+const messages: Record<CustomApiFailure, string> = {
   address:
     "Enter an absolute API base address without credentials, queries or an operation suffix.",
   destination: "The server address is not allowed in this connection's network mode.",
@@ -30,8 +28,6 @@ const messages: Record<CustomApiRefusal, string> = {
   stalled: "The server stopped sending its reply.",
   cancelled: "The request was cancelled.",
   closed: "This connection has been closed.",
-  "needs-approval":
-    "This connection is waiting for approval, or its connection file or first mate's computer no longer agrees with it. Approve it again in Accounts, or restore what it follows, before using it.",
   oversized: "The server reply or request exceeded the connection's size limit.",
   malformed: "The server returned an unsupported reply.",
   "certificate-policy":
@@ -54,7 +50,7 @@ const messages: Record<CustomApiRefusal, string> = {
  */
 export class CustomApiError extends Error {
   constructor(
-    readonly category: CustomApiRefusal,
+    readonly category: CustomApiFailure,
     readonly status?: number,
     readonly baseSuggestion?: string,
     readonly addresses?: readonly string[],
@@ -324,5 +320,18 @@ export function assertCustomHeaders(
       throw new CustomApiError("header");
     }
     seen.add(lower);
+  }
+}
+
+/**
+ * A turn refused because the connection waits for approval, or no longer
+ * agrees with the file or first mate's computer it follows. It carries the
+ * published `closed` category, so no published list gains a member.
+ */
+export class CustomApiNeedsApprovalError extends CustomApiError {
+  constructor() {
+    super("closed");
+    this.message =
+      "This connection is waiting for approval, or its connection file or first mate's computer no longer agrees with it. Approve it again in Accounts, or restore what it follows, before using it.";
   }
 }

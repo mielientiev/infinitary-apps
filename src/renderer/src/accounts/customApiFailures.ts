@@ -311,7 +311,6 @@ export function placeCustomApiFailure(
       };
     case "cancelled":
     case "closed":
-    case "needs-approval":
       return { at: "save", text: m.accountsCustomApiCancelled() };
   }
 }
