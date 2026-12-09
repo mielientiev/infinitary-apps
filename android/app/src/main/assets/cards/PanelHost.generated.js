@@ -14905,6 +14905,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Name this connection.`;
   }
+  function accountsCustomApiNeedsApproval() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الاتصال معلّق. يحتاج إلى اعتماد من جديد، أو لم يعد الملف أو الكمبيوتر الذي يتبعه متوافقًا معه. تحقّق منه في الحسابات.`;
+      case "de":
+        return `Diese Verbindung ist angehalten. Sie muss erneut freigegeben werden, oder die Datei oder der Computer, dem sie folgt, stimmt nicht mehr mit ihr überein. Sieh in den Konten nach.`;
+      case "es":
+        return `Esta conexión está en espera. Necesita aprobarse de nuevo, o el archivo o el equipo que sigue ya no coincide con ella. Revísala en Cuentas.`;
+      case "fr":
+        return `Cette connexion est en pause. Elle doit être approuvée à nouveau, ou le fichier ou l'ordinateur qu'elle suit ne correspond plus. Vérifiez-la dans Comptes.`;
+      case "ja":
+        return `この接続は保留中です。もう一度承認が必要か、従っているファイルまたはコンピューターと一致しなくなっています。アカウントで確認してください。`;
+      case "ko":
+        return `이 연결은 보류 중입니다. 다시 승인해야 하거나, 따르는 파일 또는 컴퓨터와 더 이상 일치하지 않습니다. 계정에서 확인하세요.`;
+      case "pt-BR":
+        return `Esta conexão está em espera. Ela precisa ser aprovada de novo, ou o arquivo ou o computador que ela segue não coincide mais com ela. Confira em Contas.`;
+      case "ru":
+        return `Это подключение приостановлено. Его нужно одобрить снова, или файл либо компьютер, за которым оно следует, больше с ним не совпадает. Проверьте его в разделе «Аккаунты».`;
+      case "vi":
+        return `Kết nối này đang tạm giữ. Nó cần được chấp thuận lại, hoặc tệp hay máy tính mà nó theo dõi không còn khớp với nó. Hãy kiểm tra trong Tài khoản.`;
+      case "zh-Hans":
+        return `此连接已暂停。它需要重新批准，或它所跟随的文件或电脑与它不再一致。请在账户中查看。`;
+      case "zh-Hant":
+        return `此連線已暫停。它需要重新核准，或它所跟隨的檔案或電腦與它不再一致。請在帳號中查看。`;
+      case "en-XA":
+        return `[Ţĥîš çöññéçţîöñ îš öñ ĥöļð. Îţ ñééðš áþþŕöṽáļ áĝáîñ, öŕ ţĥé ƒîļé öŕ çöɱþûţéŕ îţ ƒöļļöŵš ñö ļöñĝéŕ áĝŕééš ŵîţĥ îţ. Çĥéçķ îţ îñ Åççöûñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This connection is on hold. It needs approval again, or the file or computer it follows no longer agrees with it. Check it in Accounts.‬`;
+    }
+    return `This connection is on hold. It needs approval again, or the file or computer it follows no longer agrees with it. Check it in Accounts.`;
+  }
   function accountsCustomApiNoList() {
     switch (currentLanguage()) {
       case "ar":
@@ -187567,6 +187598,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiModelsTitle,
     accountsCustomApiNameLabel,
     accountsCustomApiNameNeeded,
+    accountsCustomApiNeedsApproval,
     accountsCustomApiNoList,
     accountsCustomApiNoMatch,
     accountsCustomApiNoModels,
@@ -192917,6 +192949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiModelsTitle": [],
     "accountsCustomApiNameLabel": [],
     "accountsCustomApiNameNeeded": [],
+    "accountsCustomApiNeedsApproval": [],
     "accountsCustomApiNoList": [],
     "accountsCustomApiNoMatch": [],
     "accountsCustomApiNoModels": [],
