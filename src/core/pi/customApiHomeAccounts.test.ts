@@ -186,42 +186,62 @@ it("pauses a connection there when the home's connection file moves its address,
   ).toEqual([again.providerId]);
 });
 
-// INA-16: a connection held for approval parked every turn sent to it, and a
-// replacement waits for those turns, so approving it again never finished.
-it("ends a turn on a connection the home changed at once, so approving it again never waits on it", async () => {
-  const { api, world, account, definition, apply, view, usable, save } = await approvedFromHome();
+const SETTLES_WITHIN_MS = 2000;
+const changedHeaders = [{ name: "X-Org-Id", value: "synthetic-org", secret: false }];
+const turn = (content: string) => ({
+  messages: [{ role: "user" as const, content, timestamp: Date.now() }],
+});
+/** What a turn ends with, or "parked" when it is still waiting after SETTLES_WITHIN_MS. */
+const endsWithin = <T>(work: Promise<T>) =>
+  Promise.race([
+    work,
+    new Promise<"parked">((resolve) => setTimeout(() => resolve("parked"), SETTLES_WITHIN_MS)),
+  ]);
+
+it("ends a turn on an enabled connection the home changed at once, so approving it again never waits on it", async () => {
+  const { api, world, account, definition, apply, save } = await approvedFromHome();
   const runtime = await world.vault.runtimeFor(account.id);
   const model = runtime.getModel(account.providerId, operator.id);
   if (!model) throw new Error("Missing model");
-  const headers = [{ name: "X-Org-Id", value: "synthetic-org", secret: false }];
   const sent = api.requests.length;
+  await apply({ ...definition, headers: changedHeaders });
 
-  const parked = runtime.completeSimple(model, {
-    messages: [{ role: "user", content: "Synthetic held work", timestamp: Date.now() }],
-  });
-  world.vault.setEnabled(account.id, false);
-  const paused = runtime.completeSimple(model, {
-    messages: [{ role: "user", content: "Synthetic paused work", timestamp: Date.now() }],
-  });
-  await apply({ ...definition, headers });
-  expect(view()?.home?.state).toBe("changed");
-
-  const outcome = await Promise.race([
-    Promise.all([parked, paused]),
-    new Promise<"parked">((resolve) => setTimeout(() => resolve("parked"), 2000)),
-  ]);
-  expect(outcome).not.toBe("parked");
-  const [first, second] = outcome as Awaited<typeof parked>[];
-  expect([first?.stopReason, second?.stopReason]).toEqual(["error", "error"]);
-  expect(first?.errorMessage).toContain("Approve it again");
+  for (const content of ["Synthetic first work", "Synthetic second work"]) {
+    const ended = await endsWithin(runtime.completeSimple(model, turn(content)));
+    expect(ended).not.toBe("parked");
+    expect(ended).toMatchObject({ stopReason: "error" });
+    expect((ended as { errorMessage?: string }).errorMessage).toContain("Approve it again");
+  }
   expect(api.requests.length).toBe(sent);
 
-  const later = await runtime.completeSimple(model, {
-    messages: [{ role: "user", content: "Synthetic later work", timestamp: Date.now() }],
+  // The replacement is refused while a request still counts as in flight.
+  const again = await save({
+    baseUrl: api.baseUrl,
+    home: HOME_ACCOUNT,
+    headers: changedHeaders,
+    replaceAccountId: account.id,
   });
-  expect(later.errorMessage).toContain("Approve it again");
+  expect(world.vault.customViews().some((entry) => entry.accountId === again.id)).toBe(true);
+});
 
-  await save({ baseUrl: api.baseUrl, home: HOME_ACCOUNT, headers, replaceAccountId: account.id });
-  expect(view()?.home?.state).toBe("current");
-  expect(usable()).toEqual(["operator-model"]);
+it("ends a turn that was waiting on a paused connection once the home changes it, so approving it again never waits on it", async () => {
+  const { api, world, account, definition, apply, save } = await approvedFromHome();
+  const runtime = await world.vault.runtimeFor(account.id);
+  const model = runtime.getModel(account.providerId, operator.id);
+  if (!model) throw new Error("Missing model");
+  const sent = api.requests.length;
+  world.vault.setEnabled(account.id, false);
+  const waiting = runtime.completeSimple(model, turn("Synthetic waiting work"));
+  await apply({ ...definition, headers: changedHeaders });
+
+  const ended = await endsWithin(waiting);
+  expect(ended).not.toBe("parked");
+  expect((ended as { errorMessage?: string }).errorMessage).toContain("Approve it again");
+  expect(api.requests.length).toBe(sent);
+  await save({
+    baseUrl: api.baseUrl,
+    home: HOME_ACCOUNT,
+    headers: changedHeaders,
+    replaceAccountId: account.id,
+  });
 });

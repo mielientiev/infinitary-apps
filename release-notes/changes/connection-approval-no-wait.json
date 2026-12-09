@@ -1,9 +1,17 @@
 {
-  "entries": [],
-  "exclusions": [
+  "entries": [
     {
       "id": "connection-approval-no-wait",
-      "reason": "Approving a connection again on a work computer no longer waits for turns that were themselves waiting on that approval; those turns now end at once with a reason. The captain saw a stuck approval, so this is a fix with no new surface."
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Approving a changed connection again no longer waits for running turns",
+      "body": "When a connection changed on the first mate's computer, turns sent to it on a work computer waited, and Approve again refused to apply while they waited. Those turns now end at once with a reason that says the connection needs approval, so Approve again goes through.",
+      "noPicture": "No screen changes: Approve again applies where it was refused, and a turn ends with a message.",
+      "noDocsSite": "The docs site does not describe how a held connection treats a turn; the repository's custom connection page says it now.",
+      "provenance": {
+        "origin": "change"
+      }
     }
-  ]
+  ],
+  "exclusions": []
 }

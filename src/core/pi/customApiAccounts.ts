@@ -994,8 +994,8 @@ export class CustomApiAccountOwner {
   private async admit(live: Live, signal?: AbortSignal): Promise<void> {
     if (live.closed) throw new CustomApiError("closed");
     if (signal?.aborted) throw new CustomApiError("cancelled");
-    // A held connection offers no model and only an approval ends the hold, so
-    // parking the request would block that approval (it waits for idle).
+    // A parked request counts as in flight, and a replacement waits for none,
+    // so parking one on a hold would block the approval that ends the hold.
     if (held(live)) throw new CustomApiError("needs-approval");
     if (live.enabled) return;
     await new Promise<void>((resolve, reject) => {

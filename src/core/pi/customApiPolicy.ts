@@ -8,8 +8,10 @@ import { neverReachable } from "../browser/addresses";
 
 export type CustomNetworkMode = "public" | "private" | "local";
 export type CustomApiFailure = CustomApiFailureCategory;
+/** A failure only a turn can end with; it never reaches a published shape. */
+export type CustomApiRefusal = CustomApiFailure | "needs-approval";
 
-const messages: Record<CustomApiFailure, string> = {
+const messages: Record<CustomApiRefusal, string> = {
   address:
     "Enter an absolute API base address without credentials, queries or an operation suffix.",
   destination: "The server address is not allowed in this connection's network mode.",
@@ -29,7 +31,7 @@ const messages: Record<CustomApiFailure, string> = {
   cancelled: "The request was cancelled.",
   closed: "This connection has been closed.",
   "needs-approval":
-    "This connection changed on the first mate's computer. Approve it again in Accounts before using it.",
+    "This connection is waiting for approval, or its connection file or first mate's computer no longer agrees with it. Approve it again in Accounts, or restore what it follows, before using it.",
   oversized: "The server reply or request exceeded the connection's size limit.",
   malformed: "The server returned an unsupported reply.",
   "certificate-policy":
@@ -52,7 +54,7 @@ const messages: Record<CustomApiFailure, string> = {
  */
 export class CustomApiError extends Error {
   constructor(
-    readonly category: CustomApiFailure,
+    readonly category: CustomApiRefusal,
     readonly status?: number,
     readonly baseSuggestion?: string,
     readonly addresses?: readonly string[],
