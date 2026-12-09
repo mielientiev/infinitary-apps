@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "Модели";
 "accountsCustomApiNameLabel" = "Название";
 "accountsCustomApiNameNeeded" = "Дайте этому подключению название.";
+"accountsCustomApiNeedsApproval" = "Это подключение приостановлено. Его нужно одобрить снова, или файл либо компьютер, за которым оно следует, больше с ним не совпадает. Проверьте его в разделе «Аккаунты».";
 "accountsCustomApiNoList" = "Этот сервер не сообщает список своих моделей. Добавьте их вручную.";
 "accountsCustomApiNoMatch" = "Ни одна модель из списка не подходит под этот фильтр.";
 "accountsCustomApiNoModels" = "Моделей пока нет. Получите их с сервера или добавьте вручную.";

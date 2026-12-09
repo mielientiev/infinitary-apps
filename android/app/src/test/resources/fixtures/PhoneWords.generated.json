@@ -261,6 +261,7 @@
   {"said":{"m":"accountsCustomApiModelsTitle"},"words":"Models"},
   {"said":{"m":"accountsCustomApiNameLabel"},"words":"Name"},
   {"said":{"m":"accountsCustomApiNameNeeded"},"words":"Name this connection."},
+  {"said":{"m":"accountsCustomApiNeedsApproval"},"words":"This connection is on hold. It needs approval again, or the file or computer it follows no longer agrees with it. Check it in Accounts."},
   {"said":{"m":"accountsCustomApiNoList"},"words":"This server doesn’t list its models. Add them by hand."},
   {"said":{"m":"accountsCustomApiNoMatch"},"words":"No listed model matches this filter."},
   {"said":{"m":"accountsCustomApiNoModels"},"words":"No models yet. Fetch them from the server, or add one by hand."},

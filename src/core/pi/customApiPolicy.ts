@@ -4,6 +4,7 @@ import {
   type CustomApiFailureCategory,
   type CustomCheckTimeout,
 } from "@shared/customApi";
+import * as m from "@shared/i18n/messages.generated";
 import { neverReachable } from "../browser/addresses";
 
 export type CustomNetworkMode = "public" | "private" | "local";
@@ -331,7 +332,6 @@ export function assertCustomHeaders(
 export class CustomApiNeedsApprovalError extends CustomApiError {
   constructor() {
     super("closed");
-    this.message =
-      "This connection is waiting for approval, or its connection file or first mate's computer no longer agrees with it. Approve it again in Accounts, or restore what it follows, before using it.";
+    this.message = m.accountsCustomApiNeedsApproval();
   }
 }

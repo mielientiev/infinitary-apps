@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "Modelos";
 "accountsCustomApiNameLabel" = "Nombre";
 "accountsCustomApiNameNeeded" = "Ponle un nombre a esta conexión.";
+"accountsCustomApiNeedsApproval" = "Esta conexión está en espera. Necesita aprobarse de nuevo, o el archivo o el equipo que sigue ya no coincide con ella. Revísala en Cuentas.";
 "accountsCustomApiNoList" = "Este servidor no muestra sus modelos. Agrégalos a mano.";
 "accountsCustomApiNoMatch" = "Ningún modelo de la lista coincide con este filtro.";
 "accountsCustomApiNoModels" = "Todavía no hay modelos. Obtenlos del servidor o agrega uno a mano.";

@@ -4,6 +4,7 @@ import {
   type CustomHomeDefinition,
   customHomeDefinition,
 } from "@shared/customApiFile";
+import * as m from "@shared/i18n/messages.generated";
 import { expect, it } from "vitest";
 import { fixture, input, vault } from "./customApiAccountsFixture";
 
@@ -210,7 +211,9 @@ it("ends a turn on an enabled connection the home changed at once, so approving 
     const ended = await endsWithin(runtime.completeSimple(model, turn(content)));
     expect(ended).not.toBe("parked");
     expect(ended).toMatchObject({ stopReason: "error" });
-    expect((ended as { errorMessage?: string }).errorMessage).toContain("Approve it again");
+    expect((ended as { errorMessage?: string }).errorMessage).toContain(
+      m.accountsCustomApiNeedsApproval(),
+    );
   }
   expect(api.requests.length).toBe(sent);
 
@@ -236,7 +239,9 @@ it("ends a turn that was waiting on a paused connection once the home changes it
 
   const ended = await endsWithin(waiting);
   expect(ended).not.toBe("parked");
-  expect((ended as { errorMessage?: string }).errorMessage).toContain("Approve it again");
+  expect((ended as { errorMessage?: string }).errorMessage).toContain(
+    m.accountsCustomApiNeedsApproval(),
+  );
   expect(api.requests.length).toBe(sent);
   await save({
     baseUrl: api.baseUrl,

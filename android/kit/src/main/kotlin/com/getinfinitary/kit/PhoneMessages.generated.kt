@@ -257,6 +257,7 @@ object PhoneMessages {
     fun `accountsCustomApiModelsTitle`(): String = PhoneWords.format("accountsCustomApiModelsTitle", listOf())
     fun `accountsCustomApiNameLabel`(): String = PhoneWords.format("accountsCustomApiNameLabel", listOf())
     fun `accountsCustomApiNameNeeded`(): String = PhoneWords.format("accountsCustomApiNameNeeded", listOf())
+    fun `accountsCustomApiNeedsApproval`(): String = PhoneWords.format("accountsCustomApiNeedsApproval", listOf())
     fun `accountsCustomApiNoList`(): String = PhoneWords.format("accountsCustomApiNoList", listOf())
     fun `accountsCustomApiNoMatch`(): String = PhoneWords.format("accountsCustomApiNoMatch", listOf())
     fun `accountsCustomApiNoModels`(): String = PhoneWords.format("accountsCustomApiNoModels", listOf())

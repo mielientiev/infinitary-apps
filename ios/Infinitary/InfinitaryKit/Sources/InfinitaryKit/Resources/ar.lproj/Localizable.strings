@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "النماذج";
 "accountsCustomApiNameLabel" = "الاسم";
 "accountsCustomApiNameNeeded" = "سمِّ هذا الاتصال.";
+"accountsCustomApiNeedsApproval" = "هذا الاتصال معلّق. يحتاج إلى اعتماد من جديد، أو لم يعد الملف أو الكمبيوتر الذي يتبعه متوافقًا معه. تحقّق منه في الحسابات.";
 "accountsCustomApiNoList" = "لا يعرض هذا الخادم قائمة بنماذجه. أضفها يدويًا.";
 "accountsCustomApiNoMatch" = "لا يطابق أي نموذج مُدرج هذه التصفية.";
 "accountsCustomApiNoModels" = "لا نماذج بعد. اجلبها من الخادم، أو أضف واحدًا يدويًا.";

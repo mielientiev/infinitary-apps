@@ -257,6 +257,7 @@ public enum PhoneMessages {
     public static func `accountsCustomApiModelsTitle`() -> String { PhoneWords.format("accountsCustomApiModelsTitle", []) }
     public static func `accountsCustomApiNameLabel`() -> String { PhoneWords.format("accountsCustomApiNameLabel", []) }
     public static func `accountsCustomApiNameNeeded`() -> String { PhoneWords.format("accountsCustomApiNameNeeded", []) }
+    public static func `accountsCustomApiNeedsApproval`() -> String { PhoneWords.format("accountsCustomApiNeedsApproval", []) }
     public static func `accountsCustomApiNoList`() -> String { PhoneWords.format("accountsCustomApiNoList", []) }
     public static func `accountsCustomApiNoMatch`() -> String { PhoneWords.format("accountsCustomApiNoMatch", []) }
     public static func `accountsCustomApiNoModels`() -> String { PhoneWords.format("accountsCustomApiNoModels", []) }
@@ -6869,6 +6870,7 @@ extension PhoneWords {
         "accountsCustomApiModelsTitle": [],
         "accountsCustomApiNameLabel": [],
         "accountsCustomApiNameNeeded": [],
+        "accountsCustomApiNeedsApproval": [],
         "accountsCustomApiNoList": [],
         "accountsCustomApiNoMatch": [],
         "accountsCustomApiNoModels": [],

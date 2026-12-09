@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "Models";
 "accountsCustomApiNameLabel" = "Name";
 "accountsCustomApiNameNeeded" = "Name this connection.";
+"accountsCustomApiNeedsApproval" = "This connection is on hold. It needs approval again, or the file or computer it follows no longer agrees with it. Check it in Accounts.";
 "accountsCustomApiNoList" = "This server doesn’t list its models. Add them by hand.";
 "accountsCustomApiNoMatch" = "No listed model matches this filter.";
 "accountsCustomApiNoModels" = "No models yet. Fetch them from the server, or add one by hand.";

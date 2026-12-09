@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "Mô hình";
 "accountsCustomApiNameLabel" = "Tên";
 "accountsCustomApiNameNeeded" = "Đặt tên cho kết nối này.";
+"accountsCustomApiNeedsApproval" = "Kết nối này đang tạm giữ. Nó cần được chấp thuận lại, hoặc tệp hay máy tính mà nó theo dõi không còn khớp với nó. Hãy kiểm tra trong Tài khoản.";
 "accountsCustomApiNoList" = "Máy chủ này không liệt kê mô hình của nó. Hãy thêm thủ công.";
 "accountsCustomApiNoMatch" = "Không có mô hình nào khớp với bộ lọc này.";
 "accountsCustomApiNoModels" = "Chưa có mô hình nào. Hãy lấy từ máy chủ hoặc thêm thủ công.";

@@ -261,6 +261,7 @@
   "accountsCustomApiModelsTitle": "模型",
   "accountsCustomApiNameLabel": "名称",
   "accountsCustomApiNameNeeded": "请为此连接命名。",
+  "accountsCustomApiNeedsApproval": "此连接已暂停。它需要重新批准，或它所跟随的文件或电脑与它不再一致。请在账户中查看。",
   "accountsCustomApiNoList": "此服务器不提供模型列表。请手动添加。",
   "accountsCustomApiNoMatch": "没有列出的模型符合此筛选。",
   "accountsCustomApiNoModels": "还没有模型。从服务器获取，或手动添加一个。",

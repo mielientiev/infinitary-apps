@@ -263,6 +263,7 @@
     <string name="accountsCustomApiModelsTitle">Models</string>
     <string name="accountsCustomApiNameLabel">Name</string>
     <string name="accountsCustomApiNameNeeded">Name this connection.</string>
+    <string name="accountsCustomApiNeedsApproval">This connection is on hold. It needs approval again, or the file or computer it follows no longer agrees with it. Check it in Accounts.</string>
     <string name="accountsCustomApiNoList">This server doesn’t list its models. Add them by hand.</string>
     <string name="accountsCustomApiNoMatch">No listed model matches this filter.</string>
     <string name="accountsCustomApiNoModels">No models yet. Fetch them from the server, or add one by hand.</string>

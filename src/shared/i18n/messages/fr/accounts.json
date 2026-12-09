@@ -267,6 +267,7 @@
   "accountsCustomApiModelsTitle": "Modèles",
   "accountsCustomApiNameLabel": "Nom",
   "accountsCustomApiNameNeeded": "Donnez un nom à cette connexion.",
+  "accountsCustomApiNeedsApproval": "Cette connexion est en pause. Elle doit être approuvée à nouveau, ou le fichier ou l'ordinateur qu'elle suit ne correspond plus. Vérifiez-la dans Comptes.",
   "accountsCustomApiNoList": "Ce serveur ne liste pas ses modèles. Ajoutez-les à la main.",
   "accountsCustomApiNoMatch": "Aucun modèle de la liste ne correspond à ce filtre.",
   "accountsCustomApiNoModels": "Aucun modèle pour l’instant. Récupérez-les depuis le serveur, ou ajoutez-en un à la main.",

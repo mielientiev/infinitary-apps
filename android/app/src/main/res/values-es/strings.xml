@@ -266,6 +266,7 @@
     <string name="accountsCustomApiModelsTitle">Modelos</string>
     <string name="accountsCustomApiNameLabel">Nombre</string>
     <string name="accountsCustomApiNameNeeded">Ponle un nombre a esta conexión.</string>
+    <string name="accountsCustomApiNeedsApproval">Esta conexión está en espera. Necesita aprobarse de nuevo, o el archivo o el equipo que sigue ya no coincide con ella. Revísala en Cuentas.</string>
     <string name="accountsCustomApiNoList">Este servidor no muestra sus modelos. Agrégalos a mano.</string>
     <string name="accountsCustomApiNoMatch">Ningún modelo de la lista coincide con este filtro.</string>
     <string name="accountsCustomApiNoModels">Todavía no hay modelos. Obtenlos del servidor o agrega uno a mano.</string>

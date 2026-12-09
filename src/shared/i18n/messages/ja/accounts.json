@@ -261,6 +261,7 @@
   "accountsCustomApiModelsTitle": "モデル",
   "accountsCustomApiNameLabel": "名前",
   "accountsCustomApiNameNeeded": "この接続に名前を付けてください。",
+  "accountsCustomApiNeedsApproval": "この接続は保留中です。もう一度承認が必要か、従っているファイルまたはコンピューターと一致しなくなっています。アカウントで確認してください。",
   "accountsCustomApiNoList": "このサーバーはモデルの一覧を公開していません。手動で追加してください。",
   "accountsCustomApiNoMatch": "この絞り込みに一致するモデルはありません。",
   "accountsCustomApiNoModels": "モデルはまだありません。サーバーから取得するか、手動で追加してください。",

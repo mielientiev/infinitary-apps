@@ -249,6 +249,7 @@
 "accountsCustomApiModelsTitle" = "모델";
 "accountsCustomApiNameLabel" = "이름";
 "accountsCustomApiNameNeeded" = "이 연결의 이름을 정하세요.";
+"accountsCustomApiNeedsApproval" = "이 연결은 보류 중입니다. 다시 승인해야 하거나, 따르는 파일 또는 컴퓨터와 더 이상 일치하지 않습니다. 계정에서 확인하세요.";
 "accountsCustomApiNoList" = "이 서버는 모델 목록을 제공하지 않아요. 직접 추가하세요.";
 "accountsCustomApiNoMatch" = "이 필터와 일치하는 모델이 없어요.";
 "accountsCustomApiNoModels" = "아직 모델이 없어요. 서버에서 가져오거나 직접 하나 추가하세요.";

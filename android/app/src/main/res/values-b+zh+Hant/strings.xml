@@ -260,6 +260,7 @@
     <string name="accountsCustomApiModelsTitle">模型</string>
     <string name="accountsCustomApiNameLabel">名稱</string>
     <string name="accountsCustomApiNameNeeded">請為這個連線命名。</string>
+    <string name="accountsCustomApiNeedsApproval">此連線已暫停。它需要重新核准，或它所跟隨的檔案或電腦與它不再一致。請在帳號中查看。</string>
     <string name="accountsCustomApiNoList">這台伺服器不提供模型清單。請手動加入。</string>
     <string name="accountsCustomApiNoMatch">沒有列出的模型符合這個篩選。</string>
     <string name="accountsCustomApiNoModels">還沒有模型。從伺服器取得，或手動加入一個。</string>

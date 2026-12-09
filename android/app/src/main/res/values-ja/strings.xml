@@ -260,6 +260,7 @@
     <string name="accountsCustomApiModelsTitle">モデル</string>
     <string name="accountsCustomApiNameLabel">名前</string>
     <string name="accountsCustomApiNameNeeded">この接続に名前を付けてください。</string>
+    <string name="accountsCustomApiNeedsApproval">この接続は保留中です。もう一度承認が必要か、従っているファイルまたはコンピューターと一致しなくなっています。アカウントで確認してください。</string>
     <string name="accountsCustomApiNoList">このサーバーはモデルの一覧を公開していません。手動で追加してください。</string>
     <string name="accountsCustomApiNoMatch">この絞り込みに一致するモデルはありません。</string>
     <string name="accountsCustomApiNoModels">モデルはまだありません。サーバーから取得するか、手動で追加してください。</string>

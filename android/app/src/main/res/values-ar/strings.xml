@@ -275,6 +275,7 @@
     <string name="accountsCustomApiModelsTitle">النماذج</string>
     <string name="accountsCustomApiNameLabel">الاسم</string>
     <string name="accountsCustomApiNameNeeded">سمِّ هذا الاتصال.</string>
+    <string name="accountsCustomApiNeedsApproval">هذا الاتصال معلّق. يحتاج إلى اعتماد من جديد، أو لم يعد الملف أو الكمبيوتر الذي يتبعه متوافقًا معه. تحقّق منه في الحسابات.</string>
     <string name="accountsCustomApiNoList">لا يعرض هذا الخادم قائمة بنماذجه. أضفها يدويًا.</string>
     <string name="accountsCustomApiNoMatch">لا يطابق أي نموذج مُدرج هذه التصفية.</string>
     <string name="accountsCustomApiNoModels">لا نماذج بعد. اجلبها من الخادم، أو أضف واحدًا يدويًا.</string>

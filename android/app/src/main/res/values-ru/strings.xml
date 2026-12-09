@@ -269,6 +269,7 @@
     <string name="accountsCustomApiModelsTitle">Модели</string>
     <string name="accountsCustomApiNameLabel">Название</string>
     <string name="accountsCustomApiNameNeeded">Дайте этому подключению название.</string>
+    <string name="accountsCustomApiNeedsApproval">Это подключение приостановлено. Его нужно одобрить снова, или файл либо компьютер, за которым оно следует, больше с ним не совпадает. Проверьте его в разделе «Аккаунты».</string>
     <string name="accountsCustomApiNoList">Этот сервер не сообщает список своих моделей. Добавьте их вручную.</string>
     <string name="accountsCustomApiNoMatch">Ни одна модель из списка не подходит под этот фильтр.</string>
     <string name="accountsCustomApiNoModels">Моделей пока нет. Получите их с сервера или добавьте вручную.</string>
