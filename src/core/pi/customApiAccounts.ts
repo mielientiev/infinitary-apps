@@ -768,6 +768,7 @@ export class CustomApiAccountOwner {
     const input = live.stored.input;
     if (!definition || approvalOf(input) !== fileApprovalOf(definition, input.mode)) {
       live.followed = definition ? "changed" : "missing";
+      for (const wake of [...live.waiters]) wake();
       return { applied: false, recheck: [] };
     }
     const checkedBefore = new Set(
@@ -993,7 +994,10 @@ export class CustomApiAccountOwner {
   private async admit(live: Live, signal?: AbortSignal): Promise<void> {
     if (live.closed) throw new CustomApiError("closed");
     if (signal?.aborted) throw new CustomApiError("cancelled");
-    if (live.enabled && !held(live)) return;
+    // A held connection offers no model and only an approval ends the hold, so
+    // parking the request would block that approval (it waits for idle).
+    if (held(live)) throw new CustomApiError("needs-approval");
+    if (live.enabled) return;
     await new Promise<void>((resolve, reject) => {
       const wake = () => {
         live.waiters.delete(wake);
@@ -1005,7 +1009,8 @@ export class CustomApiAccountOwner {
       live.waiters.add(wake);
       signal?.addEventListener("abort", wake, { once: true });
     });
-    if (!live.enabled || held(live)) throw new CustomApiError("closed");
+    if (held(live)) throw new CustomApiError("needs-approval");
+    if (!live.enabled) throw new CustomApiError("closed");
   }
 
   private destination(stored: Stored): CustomApiTransportOptions {

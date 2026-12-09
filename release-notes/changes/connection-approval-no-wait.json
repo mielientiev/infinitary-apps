@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "connection-approval-no-wait",
+      "reason": "Approving a connection again on a work computer no longer waits for turns that were themselves waiting on that approval; those turns now end at once with a reason. The captain saw a stuck approval, so this is a fix with no new surface."
+    }
+  ]
+}

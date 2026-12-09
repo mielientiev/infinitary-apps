@@ -478,6 +478,7 @@ The account owner (`CustomApiAccountOwner.applyDefinition`) compares each good r
 - A connection that leaves the file is paused, never deleted; choosing no file releases every pause the file made.
 
 A paused connection keeps its key and its checks and offers no model to the crew or first mate.
+A turn sent to a connection held for approval ends at once as `needs-approval`, so Approve again never waits on a turn; a turn held only by Pause still waits for Resume.
 Approving at a new address saves a separate connection, as an edit does ("Lifecycle" below).
 
 The file never supplies a credential.

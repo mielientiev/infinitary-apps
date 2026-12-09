@@ -28,6 +28,8 @@ const messages: Record<CustomApiFailure, string> = {
   stalled: "The server stopped sending its reply.",
   cancelled: "The request was cancelled.",
   closed: "This connection has been closed.",
+  "needs-approval":
+    "This connection changed on the first mate's computer. Approve it again in Accounts before using it.",
   oversized: "The server reply or request exceeded the connection's size limit.",
   malformed: "The server returned an unsupported reply.",
   "certificate-policy":

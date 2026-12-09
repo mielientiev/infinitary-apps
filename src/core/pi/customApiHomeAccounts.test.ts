@@ -185,3 +185,43 @@ it("pauses a connection there when the home's connection file moves its address,
       .map((model) => model.provider),
   ).toEqual([again.providerId]);
 });
+
+// INA-16: a connection held for approval parked every turn sent to it, and a
+// replacement waits for those turns, so approving it again never finished.
+it("ends a turn on a connection the home changed at once, so approving it again never waits on it", async () => {
+  const { api, world, account, definition, apply, view, usable, save } = await approvedFromHome();
+  const runtime = await world.vault.runtimeFor(account.id);
+  const model = runtime.getModel(account.providerId, operator.id);
+  if (!model) throw new Error("Missing model");
+  const headers = [{ name: "X-Org-Id", value: "synthetic-org", secret: false }];
+  const sent = api.requests.length;
+
+  const parked = runtime.completeSimple(model, {
+    messages: [{ role: "user", content: "Synthetic held work", timestamp: Date.now() }],
+  });
+  world.vault.setEnabled(account.id, false);
+  const paused = runtime.completeSimple(model, {
+    messages: [{ role: "user", content: "Synthetic paused work", timestamp: Date.now() }],
+  });
+  await apply({ ...definition, headers });
+  expect(view()?.home?.state).toBe("changed");
+
+  const outcome = await Promise.race([
+    Promise.all([parked, paused]),
+    new Promise<"parked">((resolve) => setTimeout(() => resolve("parked"), 2000)),
+  ]);
+  expect(outcome).not.toBe("parked");
+  const [first, second] = outcome as Awaited<typeof parked>[];
+  expect([first?.stopReason, second?.stopReason]).toEqual(["error", "error"]);
+  expect(first?.errorMessage).toContain("Approve it again");
+  expect(api.requests.length).toBe(sent);
+
+  const later = await runtime.completeSimple(model, {
+    messages: [{ role: "user", content: "Synthetic later work", timestamp: Date.now() }],
+  });
+  expect(later.errorMessage).toContain("Approve it again");
+
+  await save({ baseUrl: api.baseUrl, home: HOME_ACCOUNT, headers, replaceAccountId: account.id });
+  expect(view()?.home?.state).toBe("current");
+  expect(usable()).toEqual(["operator-model"]);
+});

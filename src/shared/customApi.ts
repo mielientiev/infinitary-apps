@@ -50,6 +50,7 @@ export const customApiFailureCategorySchema = z.enum([
   "stalled",
   "cancelled",
   "closed",
+  "needs-approval",
   "oversized",
   "malformed",
   "certificate-policy",
